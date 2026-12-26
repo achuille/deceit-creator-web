@@ -198,3 +198,10 @@ option { background: var(--panel); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* The model list works independently of the 3D preview. */
+#add-to-list { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; flex: none; }
+.head:has(#add-to-list) { flex-wrap: wrap; }
+@media (max-width: 720px) {
+  #add-to-list { min-height: 44px; }
+}

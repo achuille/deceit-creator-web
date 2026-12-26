@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Kit list · Deceit Creator</title>
+  <link rel="stylesheet" href="./plan.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <span class="brand">Skin kits <span id="version"></span></span>
+      <a id="back" href="./">Back to preview</a>
+      <span id="local" hidden>Offline edition</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head">
+      <h1>Kit list</h1>
+      <div class="actions">
+        <button id="open" type="button" disabled>Add from JSON</button>
+        <input hidden type="file" id="list-file" accept=".json,application/json">
+        <button id="save" type="button" disabled>Save list</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to plan downloads.</noscript>
+    <p id="init" role="status">Reading catalog…</p>
+    <p id="temporary" class="warning" hidden>Tab storage is unavailable. Save a list before leaving this page.</p>
+    <div class="feedback" aria-live="polite">
+      <span id="message"></span>
+      <button type="button" id="undo" class="text" hidden>Undo</button>
+    </div>
+    <div id="workspace" class="layout" hidden>
+      <nav class="phone" aria-label="Jump to">
+        <a id="jump" href="#downloads">Downloads</a>
+        <a id="jump-check" href="#verify" hidden>Check ZIPs</a>
+      </nav>
+      <section id="catalog" aria-label="Choose models">
+        <div class="search">
+          <label>
+            <span class="sr">Find models, families or packs</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="query" type="search" placeholder="Search models or packs" autocomplete="off" maxlength="128" spellcheck="false">
+          </label>
+          <select id="game" aria-label="Filter by game">
+            <option value="">All games</option>
+            <option>D1</option>
+            <option>D2</option>
+          </select>
+        </div>
+        <div class="line filters">
+          <span id="count" role="status"></span>
+          <button type="button" id="chosen" aria-pressed="false" class="text">Selected only</button>
+        </div>
+        <ul id="choices" aria-label="Models"></ul>
+        <div id="empty" hidden>
+          <p id="empty-label"></p>
+          <button class="text" type="button" id="reset">Show all models</button>
+        </div>
+        <nav id="pages" aria-label="Model pages" hidden>
+          <button id="previous" type="button">Previous</button>
+          <span id="page"></span>
+          <button id="next" type="button">Next</button>
+        </nav>
+      </section>
+      <aside>
+        <section id="downloads" tabindex="-1" aria-labelledby="download-title">
+          <div class="line">
+            <h2 id="download-title">Downloads</h2>
+            <button type="button" id="clear" class="text" disabled>Clear list</button>
+          </div>
+          <div class="total" role="status" aria-atomic="true">
+            <strong id="remaining">0 B</strong>
+            <span id="amount"></span>
+          </div>
+          <label id="include" hidden><input type="checkbox" id="windows">Include Windows receivers</label>
+          <p id="note">Pick the models you want. Models in the same kit share one download.</p>
+          <ul id="packs" aria-label="Unique downloads"></ul>
+          <p id="sign-in" hidden>ZIP links require GitHub access to Deceit Creator.</p>
+          <a class="phone" href="#catalog">Back to models ↑</a>
+        </section>
+        <section id="verify" tabindex="-1" aria-labelledby="verify-title" hidden>
+          <h2 id="verify-title">Check local ZIPs</h2>
+          <p>Drop original ZIPs here to identify them by size and SHA-256. Files stay on this device.</p>
+          <input type="file" id="files" accept=".zip,application/zip" multiple hidden>
+          <button type="button" id="pick">Choose ZIPs</button>
+          <div id="busy" hidden>
+            <label for="progress" id="reading"></label>
+            <progress id="progress" max="1" value="0"></progress>
+            <button type="button" id="cancel" class="text">Cancel check</button>
+          </div>
+          <p role="status" id="checked"></p>
+          <ul id="findings" aria-label="Local verification results"></ul>
+          <button id="forget" type="button" class="text" hidden>Forget checks</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script type="application/json" id="edition">null</script>
+  <script type="module" src="./plan.mjs"></script>
+</body>
+</html>

@@ -7,8 +7,9 @@
   <title>Deceit skin kits</title>
   <link rel="icon" href="./logo.png">
   <link rel="stylesheet" href="./app.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <script type="module" src="./app.mjs"></script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <script type="module" src="./add-to-list.mjs"></script>
 </head>
 <body>
   <header class="bar">
@@ -53,6 +54,7 @@
           <span id="meta" class="meta"></span>
         </div>
         <div id="parts" class="seg parts" role="radiogroup" aria-label="Part" hidden></div>
+        <a id="add-to-list" class="btn" href="./plan.html" aria-label="Open kit list">Kit list</a>
         <a id="download" class="download" rel="noopener noreferrer" aria-disabled="true">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>
           <span>Download kit</span>
